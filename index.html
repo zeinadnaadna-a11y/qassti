@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#172b4d">
+<title>قصّتي | إدارة القص والإنتاج</title>
+<style>
+:root{--navy:#172b4d;--blue:#315efb;--bg:#f4f6fa;--card:#fff;--text:#172033;--muted:#697386;--line:#e4e8f0;--green:#138a5b;--red:#c43d4b}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:Tahoma,Arial,sans-serif;font-size:15px}
+header{background:var(--navy);color:#fff;padding:18px max(16px,calc((100% - 1120px)/2));display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{font-size:23px;font-weight:800}.brand small{display:block;font-size:12px;font-weight:400;opacity:.8;margin-top:4px}
+main{max-width:1120px;margin:22px auto;padding:0 16px}
+nav{display:flex;gap:8px;overflow:auto;margin-bottom:18px}
+nav button,.btn{border:0;border-radius:11px;padding:11px 16px;font:inherit;font-weight:700;cursor:pointer}
+nav button{background:#e8ecf5;color:#33415c;white-space:nowrap}nav button.active{background:var(--navy);color:#fff}
+.btn.primary{background:var(--blue);color:#fff}.btn.light{background:#edf1f8;color:#24324a}.btn.danger{background:#fff0f1;color:var(--red)}
+.panel{display:none}.panel.active{display:block}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:18px}
+.card,.box{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:17px}
+.metric small{color:var(--muted);display:block}.metric strong{font-size:27px;display:block;margin-top:8px}
+h2{font-size:21px;margin:5px 0 16px}h3{font-size:16px;margin:0 0 13px}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.between{justify-content:space-between}
+.formgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:13px}
+label{display:block;font-size:13px;font-weight:700;color:#46536a;margin-bottom:6px}
+input,select,textarea{width:100%;border:1px solid #d9dfeb;border-radius:10px;padding:11px 12px;font:inherit;background:#fff;color:var(--text);min-width:0}
+textarea{min-height:75px;resize:vertical}
+.field{min-width:0}.muted{color:var(--muted);font-size:13px}.section{margin-top:16px}
+table{width:100%;border-collapse:collapse;min-width:560px}th,td{text-align:right;padding:11px;border-bottom:1px solid var(--line);font-size:13px}th{color:var(--muted);background:#f8f9fc}
+.tablewrap{overflow:auto;border:1px solid var(--line);border-radius:12px}
+.inline-input{width:95px;padding:8px}
+.statline{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-bottom:1px solid var(--line)}
+.notice{background:#fff8e7;border:1px solid #f1dfae;color:#765416;border-radius:12px;padding:12px;font-size:13px;line-height:1.7}
+.empty{text-align:center;color:var(--muted);padding:28px}
+.actions{display:flex;gap:7px;flex-wrap:wrap}
+.tag{display:inline-block;background:#edf2ff;color:#3150a5;padding:4px 8px;border-radius:20px;font-size:12px}
+.hidden{display:none!important}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:25px}
+@media(max-width:760px){.grid{grid-template-columns:repeat(2,1fr)}.formgrid{grid-template-columns:repeat(2,1fr)}header{padding:15px}.brand{font-size:20px}}
+@media(max-width:480px){main{margin:14px auto;padding:0 11px}.formgrid{grid-template-columns:1fr}.grid{gap:8px}.card{padding:13px}.metric strong{font-size:23px}.btn{padding:10px 12px}}
+</style>
+
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#172b4d">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+
+</head>
+<body>
+<header><div class="brand">✂ قصّتي <small>إدارة القص والإنتاج</small></div><div style="font-size:12px;opacity:.85">النسخة التجريبية 1.0</div></header>
+<main>
+<nav>
+<button class="active" data-tab="home">الرئيسية</button>
+<button data-tab="new">＋ قصة جديدة</button>
+<button data-tab="records">سجل القصّات</button>
+<button data-tab="tailors">الخياطون</button>
+</nav>
+
+<section id="home" class="panel active">
+<h2>لوحة الإنتاج</h2>
+<div class="grid">
+<div class="card metric"><small>إجمالي القصّات</small><strong id="mCuts">0</strong></div>
+<div class="card metric"><small>إجمالي القطع الناتجة</small><strong id="mPieces">0</strong></div>
+<div class="card metric"><small>قطع عند الخياطين</small><strong id="mSent">0</strong></div>
+<div class="card metric"><small>قطع مستلمة</small><strong id="mReturned">0</strong></div>
+</div>
+<div class="box">
+<div class="row between"><h3>آخر القصّات</h3><button class="btn light" onclick="showTab('records')">عرض الكل</button></div>
+<div id="recent"></div>
+</div>
+<div class="notice section">بيانات هذه النسخة تُحفظ على نفس الجهاز والمتصفح. لا تحذف بيانات المتصفح قبل أخذ نسخة احتياطية من تبويب «سجل القصّات».</div>
+</section>
+
+<section id="new" class="panel">
+<div class="row between"><h2 id="formTitle">تسجيل قصة جديدة</h2><span class="tag">بطاقة قص</span></div>
+<form id="cutForm">
+<input type="hidden" id="editId">
+<div class="box">
+<h3>معلومات القصة</h3>
+<div class="formgrid">
+<div class="field"><label>تاريخ القص</label><input id="date" type="date" required></div>
+<div class="field"><label>اسم / رقم الموديل</label><input id="model" placeholder="مثلاً: وسط نمرة 6-8-10" required></div>
+<div class="field"><label>نوع الموديل</label><input id="type" placeholder="اكتب نوع الموديل بنفسك"></div>
+<div class="field"><label>أجزاء الموديل</label><input id="parts" placeholder="صدر، كمام، كبّيشونة..."></div>
+<div class="field"><label>اسم الخياط / الورشة</label><input id="tailor" list="tailorOptions" placeholder="اسم الخياط"><datalist id="tailorOptions"></datalist></div>
+<div class="field"><label>ملاحظات</label><input id="notes" placeholder="أي تفاصيل إضافية"></div>
+</div>
+</div>
+<div class="box section">
+<div class="row between"><h3>توزيع المقاسات</h3><button type="button" class="btn light" onclick="addSize()">＋ إضافة مقاس</button></div>
+<div class="tablewrap"><table><thead><tr><th>المقاس</th><th>عدد القطع</th><th>حذف</th></tr></thead><tbody id="sizes"></tbody></table></div>
+<div class="muted" style="margin-top:8px">أدخل عدد القطع لكل مقاس كما تريد تسجيله في بطاقة القصة. إجمالي هذه الخانات لا يُفترض أنه يساوي إنتاج القصة إلا إذا كانت طريقة العد عندك كذلك.</div>
+</div>
+<div class="box section">
+<div class="row between"><h3>تفاصيل التوبات والأوزان</h3><button type="button" class="btn light" onclick="addRoll()">＋ إضافة توب</button></div>
+<div class="tablewrap"><table><thead><tr><th>رقم التوب</th><th>الوزن (كغ)</th><th>حذف</th></tr></thead><tbody id="rolls"></tbody></table></div>
+<div class="formgrid section">
+<div class="field"><label>طول الرسمة - متر</label><input id="lengthM" type="number" min="0" step="1" value="3"></div>
+<div class="field"><label>طول الرسمة - سنتيمتر</label><input id="lengthCm" type="number" min="0" max="99" step="1" value="4"></div>
+<div class="field"><label>عدد مدّات القماش</label><input id="materialCount" type="number" min="0" step="1" placeholder="مثلاً 27"></div>
+<div class="field"><label>وزن المدّة الوحدة (كغ)</label><input id="unitWeight" type="number" min="0" step="0.001" placeholder="مثلاً 2.040"></div>
+<div class="field"><label>إجمالي القطع الناتجة من القصة</label><input id="outputPieces" type="number" min="0" step="1" placeholder="مثلاً 162" required></div>
+</div>
+<div class="section" style="background:#f7f9fd;border-radius:12px;padding:12px">
+<div class="statline"><span>مجموع أوزان التوبات</span><strong id="sumWeight">0.000 كغ</strong></div>
+<div class="statline"><span>وزن مدّات القماش حسب العدد × وزن المدّة الوحدة</span><strong id="calcWeight">0.000 كغ</strong></div>
+<div class="statline"><span>فرق الوزن</span><strong id="weightDiff">0.000 كغ</strong></div>
+<div class="statline"><span>إجمالي المقاسات المسجلة</span><strong id="sizeTotal">0 قطعة</strong></div>
+</div>
+</div>
+<div class="box section">
+<h3>متابعة الخياطة</h3>
+<div class="formgrid">
+<div class="field"><label>عدد القطع المرسلة للخياط</label><input id="sent" type="number" min="0" step="1" value="0"></div>
+<div class="field"><label>عدد القطع المستلمة من الخياط</label><input id="returned" type="number" min="0" step="1" value="0"></div>
+<div class="field"><label>عدد القطع المتبقية عند الخياط</label><input id="remaining" type="number" readonly value="0"></div>
+</div>
+</div>
+<div class="row section"><button class="btn primary" type="submit">حفظ القصة</button><button class="btn light" type="button" onclick="resetForm()">إلغاء</button></div>
+</form>
+</section>
+
+<section id="records" class="panel">
+<div class="row between"><h2>سجل القصّات</h2><div class="actions"><button class="btn light" onclick="exportData()">نسخة احتياطية</button><label class="btn light" style="margin:0;cursor:pointer">استيراد نسخة<input type="file" accept=".json,application/json" style="display:none" onchange="importData(event)"></label></div></div>
+<input id="search" placeholder="ابحث باسم الموديل أو الخياط أو التاريخ..." oninput="renderRecords()" style="margin-bottom:12px">
+<div id="recordsList"></div>
+</section>
+
+<section id="tailors" class="panel">
+<h2>ملخص الخياطين</h2><div id="tailorList" class="box"></div>
+</section>
+</main>
+<footer>قصّتي — نسخة أولية تجريبية. احتفظ بنسخة احتياطية من بياناتك بشكل دوري.</footer>
+<script>
+const KEY='qassti_cuts_v1';let cuts=JSON.parse(localStorage.getItem(KEY)||'[]');
+const $=id=>document.getElementById(id);
+const fmt=n=>(Number(n)||0).toLocaleString('en-US',{maximumFractionDigits:3});
+function save(){localStorage.setItem(KEY,JSON.stringify(cuts));renderAll()}
+function showTab(id){document.querySelectorAll('.panel').forEach(p=>p.classList.toggle('active',p.id===id));document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.tab===id));if(id==='new'&&!$('editId').value){}}
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>showTab(b.dataset.tab));
+function addSize(size='',qty=''){let tr=document.createElement('tr');tr.innerHTML=`<td><input class="inline-input s-name" placeholder="مثلاً 6" value="${esc(size)}"></td><td><input class="inline-input s-qty" type="number" min="0" value="${qty}" placeholder="0"></td><td><button type="button" class="btn danger" onclick="this.closest('tr').remove();calc()">حذف</button></td>`;$('sizes').appendChild(tr);tr.querySelectorAll('input').forEach(x=>x.oninput=calc)}
+function addRoll(weight=''){let tr=document.createElement('tr');tr.innerHTML=`<td>توب ${$('rolls').children.length+1}</td><td><input class="inline-input r-weight" type="number" min="0" step="0.001" value="${weight}" placeholder="مثلاً 28.400"></td><td><button type="button" class="btn danger" onclick="this.closest('tr').remove();calc()">حذف</button></td>`;$('rolls').appendChild(tr);tr.querySelector('input').oninput=calc}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function calc(){let sw=[...document.querySelectorAll('.r-weight')].reduce((a,x)=>a+(+x.value||0),0),mc=+$('materialCount').value||0,uw=+$('unitWeight').value||0,st=[...document.querySelectorAll('.s-qty')].reduce((a,x)=>a+(+x.value||0),0);$('sumWeight').textContent=fmt(sw)+' كغ';$('calcWeight').textContent=fmt(mc*uw)+' كغ';$('weightDiff').textContent=fmt(sw-mc*uw)+' كغ';$('sizeTotal').textContent=fmt(st)+' قطعة';$('remaining').value=Math.max(0,(+$('sent').value||0)-($('returned').value||0))}
+['materialCount','unitWeight','sent','returned'].forEach(id=>$(id).addEventListener('input',calc));
+function resetForm(){ $('cutForm').reset();$('editId').value='';$('formTitle').textContent='تسجيل قصة جديدة';$('sizes').innerHTML='';$('rolls').innerHTML='';$('date').value=new Date().toISOString().slice(0,10);$('lengthM').value=0;$('lengthCm').value=0;$('sent').value=0;$('returned').value=0;addSize();addRoll();calc()}
+$('cutForm').addEventListener('submit',e=>{e.preventDefault();let id=$('editId').value||String(Date.now());let obj={id,date:$('date').value,model:$('model').value.trim(),type:$('type').value,parts:$('parts').value,tailor:$('tailor').value.trim(),notes:$('notes').value,sizes:[...document.querySelectorAll('#sizes tr')].map(r=>({name:r.querySelector('.s-name').value,qty:+r.querySelector('.s-qty').value||0})),rolls:[...document.querySelectorAll('.r-weight')].map(x=>+x.value||0),lengthM:+$('lengthM').value||0,lengthCm:+$('lengthCm').value||0,materialCount:+$('materialCount').value||0,unitWeight:+$('unitWeight').value||0,outputPieces:+$('outputPieces').value||0,sent:+$('sent').value||0,returned:+$('returned').value||0,notes:$('notes').value};let i=cuts.findIndex(c=>c.id===id);if(i>=0)cuts[i]=obj;else cuts.unshift(obj);save();resetForm();showTab('records');alert('تم حفظ القصة بنجاح')});
+function renderAll(){let pieces=cuts.reduce((a,c)=>a+c.outputPieces,0),sent=cuts.reduce((a,c)=>a+Math.max(0,c.sent-c.returned),0),ret=cuts.reduce((a,c)=>a+c.returned,0);$('mCuts').textContent=cuts.length;$('mPieces').textContent=fmt(pieces);$('mSent').textContent=fmt(sent);$('mReturned').textContent=fmt(ret);
+$('recent').innerHTML=cuts.length?cuts.slice(0,5).map(c=>`<div class="statline"><span><b>${esc(c.model)}</b><br><small class="muted">${esc(c.date)} · ${esc(c.tailor||'بدون خياط')}</small></span><b>${fmt(c.outputPieces)} قطعة</b></div>`).join(''):'<div class="empty">لا توجد قصّات بعد. ابدأ بإضافة أول قصة.</div>';renderRecords();renderTailors()}
+function renderRecords(){let q=($('search').value||'').toLowerCase();let arr=cuts.filter(c=>[c.model,c.tailor,c.date,c.type].join(' ').toLowerCase().includes(q));$('recordsList').innerHTML=arr.length?arr.map(c=>`<div class="box section"><div class="row between"><div><b>${esc(c.model)}</b><div class="muted">${esc(c.date)} · ${esc(c.type)} · ${esc(c.tailor||'بدون خياط')}</div></div><span class="tag">${fmt(c.outputPieces)} قطعة</span></div><div class="row muted section"><span>${c.rolls.length} توب</span><span>الوزن: ${fmt(c.rolls.reduce((a,b)=>a+b,0))} كغ</span><span>المرسل: ${fmt(c.sent)}</span><span>المستلم: ${fmt(c.returned)}</span><span>المتبقي: ${fmt(Math.max(0,c.sent-c.returned))}</span></div><div class="actions section"><button class="btn light" onclick="editCut('${c.id}')">تعديل</button><button class="btn light" onclick="printCut('${c.id}')">طباعة</button><button class="btn danger" onclick="deleteCut('${c.id}')">حذف</button></div></div>`).join(''):'<div class="empty">لا توجد نتائج.</div>'}
+function renderTailors(){let names=[...new Set(cuts.map(c=>c.tailor).filter(Boolean))];$('tailorList').innerHTML=names.length?names.map(n=>{let cs=cuts.filter(c=>c.tailor===n),s=cs.reduce((a,c)=>a+c.sent,0),r=cs.reduce((a,c)=>a+c.returned,0);return `<div class="statline"><span><b>${esc(n)}</b><br><small class="muted">${cs.length} قصة</small></span><span>مرسل ${fmt(s)} · مستلم ${fmt(r)} · متبقٍ ${fmt(Math.max(0,s-r))}</span></div>`}).join(''):'<div class="empty">ستظهر أسماء الخياطين هنا بعد تسجيل القصّات.</div>';let dl=$('tailorOptions');dl.innerHTML=names.map(n=>`<option value="${esc(n)}">`).join('')}
+function editCut(id){let c=cuts.find(x=>x.id===id);if(!c)return;resetForm();$('editId').value=c.id;$('formTitle').textContent='تعديل القصة';for(let k of ['date','model','type','parts','tailor','notes','lengthM','lengthCm','materialCount','unitWeight','outputPieces','sent','returned'])$(k).value=c[k]??'';$('sizes').innerHTML='';c.sizes.forEach(s=>addSize(s.name,s.qty));$('rolls').innerHTML='';c.rolls.forEach(w=>addRoll(w));calc();showTab('new')}
+function deleteCut(id){if(confirm('هل تريد حذف هذه القصة؟')){cuts=cuts.filter(c=>c.id!==id);save()}}
+function printCut(id){let c=cuts.find(x=>x.id===id);let w=window.open('','_blank');w.document.write(`<html lang="ar" dir="rtl"><meta charset="utf-8"><title>بطاقة ${esc(c.model)}</title><body style="font-family:Tahoma;padding:25px"><h2>قصّتي — بطاقة قصة</h2><h3>${esc(c.model)}</h3><p>التاريخ: ${esc(c.date)} | النوع: ${esc(c.type)} | الخياط: ${esc(c.tailor)}</p><p>الأجزاء: ${esc(c.parts)}</p><p>المقاسات: ${c.sizes.map(s=>esc(s.name)+': '+s.qty).join('، ')}</p><p>التوبات: ${c.rolls.map(x=>fmt(x)+' كغ').join('، ')}</p><p>طول الرسمة: ${c.lengthM} متر و${c.lengthCm} سم | عدد المادة: ${c.materialCount} | وزن الوحدة: ${c.unitWeight} كغ</p><h3>إجمالي القطع: ${c.outputPieces}</h3><p>مرسل للخياط: ${c.sent} | مستلم: ${c.returned} | متبقٍ: ${Math.max(0,c.sent-c.returned)}</p><p>ملاحظات: ${esc(c.notes)}</p><script>window.print()<\/script>
+<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./sw.js").catch(err => {
+      console.error("تعذر تسجيل خدمة العمل دون إنترنت:", err);
+    });
+  });
+}
+</script>
+
+</body></html>`);w.document.close()}
+function exportData(){let blob=new Blob([JSON.stringify(cuts,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='qassti-backup.json';a.click();URL.revokeObjectURL(a.href)}
+function importData(e){let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{try{let x=JSON.parse(r.result);if(!Array.isArray(x))throw 0;if(confirm('سيتم استبدال السجل الحالي بالنسخة المستوردة. متابعة؟')){cuts=x;save();alert('تم استيراد النسخة بنجاح')}}catch{alert('الملف غير صالح')}};r.readAsText(f);e.target.value=''}
+resetForm();renderAll();
+</script>
+
+<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./sw.js").catch(err => {
+      console.error("تعذر تسجيل خدمة العمل دون إنترنت:", err);
+    });
+  });
+}
+</script>
+
+</body></html>
